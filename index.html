@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>imyourini.id</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">imyourini.id</div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+<button id="darkToggle">🌙</button>
+
+  <a href="#contact" class="btn">Hire Me</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <canvas id="particles"></canvas>
+
+  <div class="home-container">
+    <div class="home-left">
+      <h4> HELLO, saya</h4>
+      <h1><span>MARINI MANDA SUWARNO</span></h1>
+      <p>
+        Mahasiswa Sistem Informasi Universitas Muhammadiyah Sumatera Utara 
+        yang berproses dalam dunia pengembangan web, dengan sentuhan desain yang modern dan user-friendly.
+      </p>
+    </div>
+
+    <div class="home-right">
+      <div class="home-card">
+        <img src="marini.jpeg" alt="Profile">
+        <h3>2409010327</h3>
+        <p>Sistem Informasi </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h3 class="title">About Me</h3>
+
+  <div class="grid">
+    <div class="card">
+      <p>
+        Saya adalah mahasiswi Sistem Informasi yang memiliki ketertarikan
+    pada pengembangan website dan desain tampilan yang sederhana serta nyaman digunakan.
+    Saya menikmati proses belajar dan terus berusaha berkembang
+    untuk menciptakan karya digital yang rapi, modern, dan bermanfaat.
+      </p>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <h2 class="title">My Portfolio</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="laundry.jpeg" alt="Laundry Website">
+      <h3>laundry website</h3>
+      <p>Platform pemesanan laundry online modern.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <h2 class="title">Skills</h2>
+
+  <div class="grid">
+
+    <div class="skill-card">
+      <div class="skill-card__icon">💻</div>
+      <h3>HTML & CSS</h3>
+      <h2 class="counter" data-target="90">0</h2>
+      <p>Responsive layout dan modern design.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card__icon">⚡</div>
+      <h3>JavaScript</h3>
+      <h2 class="counter" data-target="85">0</h2>
+      <p>Interaktif dan dinamis.</p>
+    </div>
+
+    <div class="skill-card">
+      <i class="fa-solid fa-database"></i>
+      <h3>Database</h3>
+      <h2 class="counter" data-target="80">0</h2>
+      <p>Design, implementation, dan manajemen database.</p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <h2 class="title">Contact Me</h2>
+
+  <div class="card contact-card">
+    <form>
+      <input type="text" placeholder="Nama">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Pesan"></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <div class="social-contact">
+      <p>Atau hubungi saya melalui:</p>
+      <a href="https://www.instagram.com/marinimanda?igsh=MTJzMzVzMGZvcnRtMA==" target="_blank" class="ig-btn">
+        📷 Instagram
+      </a>
+      <a href="tel:+6285762743227" class="ig-btn">
+        📞 +62 857-6274-3227 </a>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  © 2026 imyourini.id
+</footer>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+
+let particlesArray = [];
+
+for (let i = 0; i < 150; i++) {
+  particlesArray.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2,
+    speedX: (Math.random() - 0.5) * 0.5,
+    speedY: (Math.random() - 0.5) * 0.5
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(0,170,255,0.7)";
+
+  particlesArray.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", resizeCanvas);
+</script>
+
+<audio id="bgm" loop>
+  <source src="sound.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgm");
+
+document.addEventListener("click", function start() {
+  music.play().then(() => {
+    console.log("Music started");
+  }).catch(err => {
+    console.log("Blocked:", err);
+  });
+  document.removeEventListener("click", start);
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
